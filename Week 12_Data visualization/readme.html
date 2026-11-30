@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="sketch.js"></script>
+  <title>Week 11 Gestural Control</title>
+  <style>
+    body {
+      font-family:'Trebuchet MS', sans-serif;
+      margin: 2em;
+      /*padding: 1em;*/
+      color: #4287f5;
+      background-color: #f0f0f0;
+    }
+
+    p{
+      color:#283c5c;
+    }
+
+    .button {    
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #6434eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 15px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      color: #4287f5;/* Insert your own style here */
+    }
+
+    h2 {
+      color:#324ca8;/* Insert your own style here */
+    }
+
+
+    a{
+      color: #4287f5;
+      padding-bottom: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Data Visualization</h1>
+
+    <p>This sketch pulls the current weather for nine cities (New York, Seoul, London, Sydney, Los Angeles, Hong Kong, Chicago, Honolulu, and Paris) from the OpenWeatherMap API and shows each one as a colored tile. Each tile has an emoji for the weather condition (☀️ ☁️ 🌧️ and so on), the city name, and the temperature in °F with a small °C underneath. The tiles are sorted from coldest (top left) to warmest (bottom right).</p>
+
+    <p>My question: Right now, how different is the sky in different parts of the world? Where is it coldest, where is it warmest, and does the weather type (cloudy, clear, rainy) line up with the temperature?</p>
+
+    <p>
+      What I'm trying to illustrate / reveal: I wanted to turn the weather into color. Each tile gets its own color based on the weather (orange for clear, blue-gray for clouds, teal for rain, and so on), so you can look at the whole grid and instantly see what color each city is "expressing" right now. Instead of reading numbers, you read a small palette of the world. Because the tiles are sorted from coldest to warmest, the temperature runs from the top left to the bottom right while the colors show the mood of each sky. It also shows how many different "nows" exist at the same moment: a clear 55° day in New York and a cloudy 69° day in Hong Kong are happening at the same time.
+    </p>
+
+    <p>
+      What I'm hiding: Turning the weather into one emoji and one color is a big simplification. Humidity, wind, and "feels like" temperature all disappear, even though they change how a day actually feels. The sketch also doesn't show that it is a different time of day in each city, so a 41° afternoon and a 41° night look the same. The colors are my own choices, not something the data provides. Another person might make rain yellow, so the palette is an interpretation, not a fact. Even the emoji are a kind of editing: there is no real fog emoji, so I picked 😶‍🌫️ (face in clouds) for it.
+    </p>
+
+    <p>
+      Data handling: Mostly I took the data as it already exists. I only sorted the cities by temperature, converted °F to °C, and grouped the API's weather conditions (Clear, Clouds, Rain, Drizzle, Thunderstorm, Snow, and a catch-all for fog/mist) into a few emojis and colors.
+    </p>
+
+    <ul>
+      <!-- <li><a href="gesturalControl_revise/index.html" target="_blank">Link to sketch</a></li> -->
+      <li><a href="index.html" target="_blank">Link to sketch</a></li>
+    </ul>
+
+    <!-- Optional, share as needed-->
+      <h2>Resources</h2>
+      <ul>
+        <li>Data source: OpenWeatherMap Current Weather API, https://openweathermap.org/current</li>
+        <li>The notes from this week, demos, and LLM</li>
+      </ul>
+</body>
+
+</html>
