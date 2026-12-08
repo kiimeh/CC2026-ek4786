@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="sketch.js"></script>
+  <title>Week 11 Gestural Control</title>
+  <style>
+    body {
+      font-family:'Trebuchet MS', sans-serif;
+      margin: 2em;
+      /*padding: 1em;*/
+      color: #4287f5;
+      background-color: #f0f0f0;
+    }
+
+    p{
+      color:#283c5c;
+    }
+
+    .button {    
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #6434eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 15px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      color: #4287f5;/* Insert your own style here */
+    }
+
+    h2 {
+      color:#324ca8;/* Insert your own style here */
+    }
+
+
+    a{
+      color: #4287f5;
+      padding-bottom: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Working with models: Rock Paper Scissors vs. Computer</h1>
+
+    <p>I wanted to make a simple game that everyone already knows, so people can understand right away how the game works. You play rock paper scissors against the computer, and the webcam reads your hand. I also wanted something obvious that is easy to train, since this was my first time training my own model. The three hands look very different from each other, so it felt like a good first project for the classifier.</p>
+
+  <h2>How to Play</h2>
+    <ol>
+      <li>Allow the webcam when the browser asks.</li>
+      <li>Wait a moment for the model to load, then press the Play button under the canvas.</li>
+      <li>A 3, 2, 1 countdown starts. Keep your hand in the middle of the camera.</li>
+      <li>When the countdown ends, the program reads your hand and the computer picks a random one.</li>
+      <li>The screen shows both hands and says if you win, lose, or tie. If it can't see your hand, it tells you.</li>
+      <li>Press Play Again to play another round.</li>
+    </ol>
+    <p>Tip: it works best in good light with your hand in the middle of the camera.</p>
+    <p>For the game, I trained and exported my model with Teachable Machine. For loading the model and classifying the webcam video, I followed the ml5.js Image Classifier + Teachable Machine guide.</p>
+    
+    <p>I made three states: start, countdown, and result. The Play button starts the countdown. When it reaches 0, the program checks my hand, picks a random hand for the computer with random(), and uses if/else statements to decide who wins.</p>
+
+    <h2>Training the Model</h2>
+    <img src="media/initialtrain.png" width="400" height="300">
+    <img src="media/aftertrain.png" width="400" height="300">
+    <p>I trained an image model in Teachable Machine with four classes: rock, paper, scissors, and none. For "none", I recorded an empty background and myself sitting at the computer with no hand showing. I recorded about 400 images for each class using "Hold to Record". While recording, I moved my hand and changed the distance and angle so the model could see different versions of each hand. I also recorded my sister's hand so it doesn't only work for me.</p>
+
+    <p>When I tested the model in a different place, it did not detect my hand as well as in the Teachable Machine preview. After testing several times, I figured out that the lighting and background were affecting the results. So I went back to Teachable Machine and recorded my hand again, this time more carefully. I took the pictures from different angles, with brighter lights, a darker background, and different distances (closer and farther away). Then I trained the model again with the new data. I wanted the model to see more variety so it could be more accurate. Even so, it still works best in the same kind of place where I recorded my data. </p>
+
+    <ul>
+      <!-- <li><a href="gesturalControl_revise/index.html" target="_blank">Link to sketch</a></li> -->
+      <li><a href="index.html" target="_blank">Link to sketch</a></li>
+    </ul>
+
+    <!-- Optional, share as needed-->
+      <h2>Resources</h2>
+      <ul>
+        <li><a href="https://teachablemachine.withgoogle.com/train/image/1NsSit16ytCsbrEk5g9uNfLxHv4aMUDib" target="_blank">My Teachable Machines Site</a></li>
+        <li><a href="https://teachablemachine.withgoogle.com/train" target="_blank">Teachable Machine</a></li>
+        <li><a href="https://docs.ml5js.org/#/reference/image-classifier-tm?id=examples" target="_blank">ml5.js Image Classifier + Teachable Machine Reference</a></li>
+        <li>This week's LLM</li>
+      </ul>
+</body>
+
+</html>
