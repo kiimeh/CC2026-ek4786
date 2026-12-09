@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Proposal</title>
+  <style>
+    body {
+      font-family:'Trebuchet MS', sans-serif;
+      margin: 2em;
+      color: #4287f5;
+      background-color: #f0f0f0;
+    }
+
+    p, li {
+      color:#283c5c;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #6434eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 15px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      color: #4287f5;
+    }
+
+    h2 {
+      color:#324ca8;
+    }
+
+    a{
+      color: #4287f5;
+      padding-bottom: 15px;
+    }
+
+    table {
+      border-collapse: collapse;
+      margin-bottom: 1em;
+    }
+
+    th, td {
+      border: 1px solid #b8c4e0;
+      padding: 8px 14px;
+      text-align: left;
+      color: #283c5c;
+    }
+
+    th {
+      background-color: #e2e8f7;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Final Proposal: Layers of Memory, Time Scrubbing</h1>
+
+  <h2>1. The assignment I am revisiting</h2>
+  <p>I want to go back to my <strong>Clock</strong> project, <em>Layers of Memory</em>. I made it over two assignments:</p>
+  <ul>
+    <li><a href="https://kiimeh.github.io/CC2026-ek4786/week5_Clock/index.html" target="_blank">Week 5: Layers of Memory (Clock)</a>. Every hour, a new see-through paper layer is added. The colors change from blue to yellow to purple to navy during the day. A small light appears every second.</li>
+    <li><a href="https://kiimeh.github.io/CC2026-ek4786/week10_Audio/index.html" target="_blank">Week 10: Audioreactive version</a>. I added the microphone. When the sound is louder, the layers get bigger, move more, and more sparkles show up.</li>
+  </ul>
+  <p>I also want to use my <a href="https://kiimeh.github.io/CC2026-ek4786/Week13_WorkingwithModels/readme.html" target="_blank">Week 13: Rock Paper Scissors</a> project. In that project, I trained my own hand model with Teachable Machine. For this final, I will keep building on my old clock code and add that hand model to it.</p>
+
+  <h2>2. How I plan to change it</h2>
+  <p>Right now, my clock only shows the real time. The real time decides how many layers there are, and the sound only makes them move. The person looking at it can't change the time. So for the final project, I want to make my clock more interactive. My clock is about time piling up like memories, and I want people to be able to <strong>play with that time</strong>, using just their hand.</p>
+  <p>I call this idea <strong>Time Scrubbing</strong>. The webcam looks at my hand, and my Week 13 (Teachable Machine) model tells the sketch which gesture I'm making. Each gesture does something to time:</p>
+
+  <table>
+    <tr>
+      <th>Gesture</th>
+      <th>What happens to time</th>
+    </tr>
+    <tr>
+      <td>Paper (open hand)</td>
+      <td>Time moves forward fast. More layers pile up and the colors go toward evening.</td>
+    </tr>
+    <tr>
+      <td>Rock (fist)</td>
+      <td>Time goes backward. The layers disappear one by one and the colors go back to morning.</td>
+    </tr>
+    <tr>
+      <td>Scissors</td>
+      <td>Time stops. Everything stops moving, and the top layer gets "cut" and falls down like paper.</td>
+    </tr>
+    <tr>
+      <td>None (no hand)</td>
+      <td>The clock slowly goes back to the real time.</td>
+    </tr>
+  </table>
+
+  <p>When there is no hand, the clock works like before: a new layer is added every hour. The gestures only change the time for a moment, and then it goes back to the real time.</p>
+
+  <p>Why I picked this:</p>
+  <ul>
+    <li><strong>Idea:</strong> before, the clock only <em>showed</em> time. Now people can <em>play with</em> time, like flipping through pages of a memory. I'm not changing my idea, I'm making it bigger and more interactive.</li>
+    <li><strong>Look:</strong> I want to add an animation where the scissors cut the top layer and it falls like paper. I also want the colors to change smoothly when time moves fast.</li>
+    <li>a normal clock takes a whole day to show everything, so I can't show it in class. With my hand, I can move through the whole day in a few seconds.</li>
+  </ul>
+  <p>I will keep the microphone from Week 10, so my voice can still make the layers move while my hand controls time.</p>
+
+  <h2>3. What I have done so far</h2>
+  <ul>
+    <li><strong>Clock (Week 5):</strong> layers added every hour, colors that change during the day, layers that float up and down, and a small light every second.</li>
+    <li><strong>Audio (Week 10):</strong> the microphone reads how loud the sound is, and the layers and sparkles react to it.</li>
+    <li><strong>Model (Week 13):</strong> I trained a model in Teachable Machine with four classes: rock, paper, scissors, and none. I took about 400 pictures for each.</li>
+  </ul>
+
+  <h2>Sketches</h2>
+  <!-- Add your own sketch images to the media folder and update the file names below -->
+  <img src="media/clock_original.png" width="400" height="300" alt="Clock Original">
+  <img src="media/clock_audio.png" width="400" height="300" alt="Clock with audio">
+  <img src="media/rock_paper_scissors.png" width="400" height="300" alt="Rock Paper Scissors">
+
+  <h2>4. What I still need to do and what might be hard</h2>
+  <p><strong>To do</strong></p>
+  <ol>
+    <li>Put my clock code and my hand model code together in one sketch.</li>
+    <li>Make my own time number in the code. It starts from hour(), so the clock still shows the real time. The gestures can move this number forward and backward, and when I put my hand down, it slowly goes back to hour(). The layers, colors, and sparkles will follow this number.</li>
+    <li>Connect each gesture to what time does: forward, backward, stop, or slowly back to real time.</li>
+    <li>Make the cut paper animation for the scissors.</li>
+    <li>Make sure the microphone still works together with the gestures.</li>
+  </ol>
+
+  <p><strong>What might be hard</strong></p>
+  <ul>
+    <li><strong>The model keeps changing its answer:</strong> the model sometimes switches between gestures really fast, even when my hand doesn't move. I want to only accept a gesture if the model says the same thing for a few frames in a row.</li>
+    <li><strong>Taking layers away:</strong> right now my layers only get added. To go backward, I need to remove them and bring them back in the right order without bugs.</li>
+    <li><strong>Different rooms:</strong> my Week 13 model worked best in the place where I took the pictures. I might have to provide more data.</li>
+    <li><strong>Too many things at once:</strong> the webcam, the microphone, and the animation all run together. It might get slow, so I need to check that.</li>
+    <li><strong>Changing time too fast:</strong> if time jumps suddenly, the colors and layers will pop in a weird way. I want to use lerp() so it speeds up and slows down smoothly, and also so the clock can slowly come back to the real time when I put my hand down.</li>
+  </ul>
+
+</body>
+
+</html>
