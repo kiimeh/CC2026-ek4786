@@ -1,3 +1,7 @@
+// Layers of Memory: final project
+// This is my Week 5 clock. I added my Week 13 hand model and the camera.
+// Paper (open hand) = layers scatter, rock (fist) = layers gather.
+
 // Basic variables for Hanji layers and light particles
 let layerCount = 0;
 let lastHour = -1;
@@ -16,8 +20,20 @@ let sparkleY = 0;
 let sparkleAlpha = 0;
 let lastSecond = -1;
 
-function setup() {
-  createCanvas(400, 400);
+// Teachable machine camera and model bringing what i have for Week 13
+let video;
+let classifier;
+let label = "none";
+let confidence = 0; 
+let imageModelURL = "https://teachablemachine.withgoogle.com/models/zq5QVs3oX/";
+
+// how far the layers moved: spread = flying out, gather = coming to the center (0 to 1)
+let spread = 0;
+let gather = 0;
+
+
+async function setup() {
+  createCanvas(600, 600);
 
   noStroke();
   rectMode(CENTER);
@@ -25,7 +41,7 @@ function setup() {
   let currentH = hour();
   layerCount = currentH;
 
-  // Initialize data for existing layers at startup
+  // make a layer for every hour that has already passed today
   for (let i = 1; i <= currentH; i++) {
     shapeX[i] = width / 2 + random(-150, 150);
     shapeY[i] = height / 2 + random(-100, 100);
@@ -36,12 +52,50 @@ function setup() {
     shapeCurrentW[i] = shapeTargetW[i];
     shapeCurrentH[i] = shapeTargetH[i];
   }
+
+  // Teachable machine webcam
+  video = createCapture(VIDEO, { flipped: true });
+  video.size(320, 240);
+  video.hide();
+
+  // load my model and start reading the camera
+  classifier = await ml5.imageClassifier(imageModelURL + "model.json", {
+    flipped: true,
+  });
+  classifier.classifyStart(video, gotResult);
+}
+
+// the model calls this every time it has a new answer
+function gotResult(results) {
+  label = results[0].label; // what the model thinks it sees (Rock, Paper...)
+  confidence = results[0].confidence; //what's the confidence level? 
 }
 
 function draw() {
   let h = hour();
   let m = minute();
   let s = second(); 
+
+  // decide the gesture (ignore the model if it is not sure)
+  let gesture = "none";
+  if (confidence > 0.8) {
+    gesture = label;
+  }
+
+  // open hand = scatter, fist = gather, otherwise stay normal
+  let spreadTarget = 0;
+  let gatherTarget = 0;
+  if (gesture == "Paper") {
+    spreadTarget = 1;
+  }
+  if (gesture == "Rock") {
+    gatherTarget = 1;
+  }
+
+  // move a little toward the target each frame, so it looks smooth
+  // (it also hides small flickers from the model)
+  spread = lerp(spread, spreadTarget, 0.08);
+  gather = lerp(gather, gatherTarget, 0.08);
 
   // 1. Time-based background color transitions
   let bgMorning = color(240, 244, 248);   // Morning: Pastel blue-white (6 AM - 12 PM)
@@ -57,6 +111,14 @@ function draw() {
   } else {
     currentBg = bgNight;
   }
+
+  // keep the camera video updating 
+  // background() covers it right after, so nobody sees it
+  // This line took me a long time to find. A hidden video stops updating,
+// so the model could not see my hand. Drawing it tiny keeps it alive.
+  image(video, 0, 0, 10, 10);
+
+  // background color by time of day
   background(currentBg);
 
   // Add a new layer on the hour
@@ -66,7 +128,7 @@ function draw() {
     } else {
       layerCount = layerCount + 1;
       
-      // Store random positions and target sizes directly in arrays
+      // Store random positions and target sizes directly in arrays- I used LLM to help me write this part. I was having trouble with the arrays and the random numbers.
       shapeX[layerCount] = width / 2 + random(-150, 150);
       shapeY[layerCount] = height / 2 + random(-100, 100);
       shapeTargetW[layerCount] = random(200, 350);
@@ -79,7 +141,7 @@ function draw() {
   }
   lastHour = h;
 
-  // 2. Render Hanji paper layers
+// 2. Draw each Hanji layer. Its color depends on which hour it belongs to
   for (let i = 1; i <= layerCount; i++) {
     // Smooth growth animation using lerp()
     shapeCurrentW[i] = lerp(shapeCurrentW[i], shapeTargetW[i], 0.05);
@@ -107,13 +169,25 @@ function draw() {
     // Floating motion using sin()
     let waveY = sin(frameCount * 0.02 + i) * 5; 
 
+    //opacity level. at night it is more see-through so the layers do not feel too heavy
     let alphaVal = 75;
     if (h >= 18) {
       alphaVal = 45;
     }
 
+    // Where this layer is drawn.
+    // no hand: spread and gather are 0, so nothing changes
+    // Paper: each layer flies out in its own direction (cos/sin of its number i).
+    let x = shapeX[i] + cos(i * 2.4) * 180 * spread;
+    let y = shapeY[i] + sin(i * 2.4) * 180 * spread;
+
+    // Rock: each layer moves to the center and gets a little smaller.
+    x = lerp(x, width / 2, gather);
+    y = lerp(y, height / 2, gather);
+    let sizeScale = 1 - 0.3 * gather;
+
     fill(red(baseColor), green(baseColor), blue(baseColor), alphaVal); 
-    rect(shapeX[i], shapeY[i] + waveY, shapeCurrentW[i], shapeCurrentH[i], 2); 
+    rect(x, y + waveY, shapeCurrentW[i] * sizeScale, shapeCurrentH[i] * sizeScale, 2); 
   }
 
   // 3. 1-second interval sparkling light particle
@@ -125,12 +199,13 @@ function draw() {
   }
 
   if (sparkleAlpha > 0) {
-    fill(255, 240, 190, sparkleAlpha);
-    rect(sparkleX, sparkleY, 12, 12, 2);
+    fill(255, 90, 110, sparkleAlpha);
+    rect(sparkleX, sparkleY, 16, 16, 2);
     sparkleAlpha = sparkleAlpha - 5; 
   }
 
   // 4. Clock display at bottom right
+  // light text at night, dark text during the day
   if (h >= 18 || h < 6) {
     fill(210, 180);
   } else {

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Project</title>
+  <style>
+    body {
+      font-family:'Trebuchet MS', sans-serif;
+      margin: 2em;
+      color: #4287f5;
+      background-color: #f0f0f0;
+    }
+
+    p, li {
+      color:#283c5c;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #6434eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 15px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      color: #4287f5;
+    }
+
+    h2 {
+      color:#324ca8;
+    }
+
+    a{
+      color: #4287f5;
+      padding-bottom: 15px;
+    }
+
+    table {
+      border-collapse: collapse;
+      margin-bottom: 1em;
+    }
+
+    th, td {
+      border: 1px solid #b8c4e0;
+      padding: 8px 14px;
+      text-align: left;
+      color: #283c5c;
+    }
+
+    th {
+      background-color: #e2e8f7;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Final Project: Layers of Memory, Time Catcher</h1>
+
+  <p>
+    Links:
+    <a href="./readme.html" target="_blank">Final Proposal (12/9)</a> |
+    <a href="index.html" target="_blank">Final Project (live sketch)</a>
+  </p>
+
+  <img src="./media/normal.png" width="280" alt="Clock in normal state">
+  <img src="./media/paper.png" width="280" alt="Layers scattered with open hand">
+  <img src="./media/rock.png" width="280" alt="Layers gathered with fist">
+  <h2>1. The idea</h2>
+  <p>
+    Like I said in my Final Proposal, I am revising my Clock project, <em>Layers of Memory</em>.
+    Every hour, a new see-through paper layer (Hanji paper) is added. The colors change from blue
+    to yellow to purple to navy, to show morning, afternoon, and night. A small light also
+    appears every second.
+  </p>
+  <p>
+    Without a model, my clock only <em>showed</em> the real time: hours, seconds, and a visual of
+    day and night. For this final, I added the hand model I trained with Teachable Machine in
+    Week 13. Now people can use their hand to <strong>play with the layers of time</strong>, like
+    catching them. That is why I call it a Time Catcher.
+  </p>
+
+  <h2>2. What I changed from my proposal</h2>
+  <p>
+    This is the table from my Final Proposal, with a new column that shows what I really made
+    for the final.
+  </p>
+
+  <img src="./media/trained hand.png" width="580" alt="Trained hand model">
+
+  <table>
+    <tr>
+      <th>Gesture</th>
+      <th>Proposal (12/9): what happens to time</th>
+      <th>Final: what happens now</th>
+    </tr>
+    <tr>
+      <td>Paper (open hand)</td>
+      <td>Time moves forward fast. More layers pile up and the colors go toward evening.</td>
+      <td>The Hanji layers scatter apart, each one flying in its own direction.</td>
+    </tr>
+    <tr>
+      <td>Rock (fist)</td>
+      <td>Time goes backward. The layers disappear one by one and the colors go back to morning.</td>
+      <td>The Hanji layers gather in the center and get a little smaller.</td>
+    </tr>
+    <tr>
+      <td>Scissors</td>
+      <td>Time stops. Everything stops moving, and the top layer gets "cut" and falls down like paper.</td>
+      <td>Dropped. Scissors was hard for my computer to read, so I only use rock and paper.</td>
+    </tr>
+    <tr>
+      <td>None (no hand)</td>
+      <td>The clock slowly goes back to the real time.</td>
+      <td>The layers slowly go back to normal, and the clock shows the real time like before.</td>
+    </tr>
+    <tr>
+      <td>Camera covered (extra)</td>
+      <td>Not in my proposal.</td>
+      <td>I tried it, but it was not stable in different light, so I removed it.</td>
+    </tr>
+  </table>
+
+  <p>
+    So the big change is this: in my proposal, my hand <em>moved time</em> forward and backward.
+    In the final, my hand <em>moves the layers</em>. The real time still decides how many layers
+    there are, but the layers react to my hand.
+  </p>
+
+  <p><strong>Layers instead of moving time.</strong>
+    At first, I wanted to move time forward and backward. But I found two problems:
+  </p>
+  <ul>
+    <li><strong>The code was getting too complicated.</strong> To go back and forth in time, I would
+      need to change the background color and also add and remove the layers one by one in the
+      right order.</li>
+    <li><strong>It depended too much on my room.</strong> The gestures worked differently with the
+      light and the settings of my room, so it was hard to control time in a stable way.</li>
+  </ul>
+  <p>
+    So I took a step back and asked myself: what is the core of this project? It is the
+    <strong>Hanji paper</strong>. Instead of moving time itself, I decided to really play with the
+    Hanji layers, and let people catch the time by touching the paper with their hand. This
+    made my idea simpler, and it fits the name Time Catcher better.
+  </p>
+
+  <p>I also dropped the microphone, so the hand is the only thing that controls the layers.</p>
+
+  <h2>3. An idea I tried and dropped: covering the camera</h2>
+  <p>
+    I also wanted to cover the camera with my hand to change the clock. I tried two ways: first by
+    measuring how bright the camera image was, and then by training a "Dark" class in Teachable
+    Machine. Both were not stable. Even when I covered the camera, some light still came in (maybe
+    my Mac does not go fully black), and the layers started to act strange. Because the result
+    changes with the room and the light, I decided to remove this idea.
+  </p>
+
+  <h2>4. Problems I had</h2>
+  <p>
+    The biggest problem was this: the clock showed correctly, but my hand did nothing.
+    Because I was slightly changing my ideas as I went, I was going back and forth with my code,
+    and one day everything kind of just stopped working. Even when I made a fist, the layers did
+    not gather in the center. Before that, it had worked, so I did not know why it stopped. I
+    tried to fix it by myself and tested many times, but I could not find the reason, so I asked
+    an LLM for help.
+  </p>
+  <p>
+    When I showed the camera video on the canvas to check, everything
+    worked. But when I hid it again, the model could not read my hand anymore. The reason is that
+    a hidden video does not keep updating, so the model only saw an old picture. My fix was to
+    draw the video once every frame in a tiny 10 x 10 spot in the corner. The background covers
+    it right away, so nobody sees it.
+  </p>
+  <p>
+    Another hard part was removing ideas. When I dropped the camera cover idea and my old
+    approach, I had to delete a lot of code and test again and again.
+  </p>
+  <p>
+    It is still not perfect. The model is very sensitive to <strong>light and distance</strong>.
+    Even with only two gestures, it works well when my hand is clear and close enough, but it
+    does not work when it is not precise.
+  </p>
+
+
+  <h2>5. Help from an LLM</h2>
+  <p>
+    I used an LLM to help me find problems when I troubleshot, and to help me write the code that
+    connects the Hanji paper and the gesture recognition. This code reads my hand gesture from the
+    camera and moves the layers: paper scatters them and rock gathers them. I learned that
+    <code>lerp()</code> makes the movement smooth, and that a hidden video needs to be drawn
+    to keep updating.
+  </p>
+
+  <h2>6. Final Thoughts</h2>
+
+  <h3>Progress over the last week</h3>
+  <p>
+    I put my Week 5 clock and my Week 13 hand model together in one sketch. I changed my idea
+    from moving time to moving the Hanji layers: rock gathers them and paper scatters them.
+    I dropped scissors, the microphone, and covering the camera to keep the project simple.
+  </p>
+
+  <h3>Where I ran into issues</h3>
+  <p>
+    My hand stopped being detected because the hidden camera video did not update (see
+    section 4). Removing old ideas was also hard, and the model is still sensitive to light
+    and distance.
+  </p>
+
+  <h3>What I might do next</h3>
+  <p>
+    In the next step, I want to train with more images so I can cover the camera and make it work
+    in different rooms. Then it could be a real time controller, not only a time catcher. I also want
+    to try more than two gestures: each finger, or even sound, to control time in this little
+    playground of mine.
+  </p>
+
+  <h2>References</h2>
+  <ul>
+    <li><a href="https://kiimeh.github.io/CC2026-ek4786/week5_Clock/week5/index.html">Week 5 Clock Project</a></li>
+    <li><a href="https://kiimeh.github.io/CC2026-ek4786/Week13_WorkingwithModels/index.html">Week 13 Working with Models Project</a></li>
+    <li>LLM: used for troubleshooting and for the gesture code</li>
+    <li><a href="https://www.youtube.com/watch?v=K7b5MEhPCuo">Patt Vira's Interactive Bridge with Bouncing Balls</a></li>
+    <li><a href="https://p5js.org/reference/p5/Array/">Examples of Arrays and all related arrays to help me understand what Arrays can really do and help me with my code.</a></li>
+    <li><a href="https://ml5js.org/">ml5.js (imageClassifier)</a></li>
+    <li><a href="https://teachablemachine.withgoogle.com/">Teachable Machine (my hand model)</a></li>
+  </ul>
+
+</body>
+
+</html>
