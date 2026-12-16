@@ -1,6 +1,6 @@
-// Layers of Memory: final project
+// Layers of Memory, Time Catcher: final project
 // This is my Week 5 clock. I added my Week 13 hand model and the camera.
-// Paper (open hand) = layers scatter, rock (fist) = layers gather.
+// Overall idea: Paper (open hand) = layers scatter, rock (fist) = layers gather.
 
 // Basic variables for Hanji layers and light particles
 let layerCount = 0;
@@ -25,7 +25,7 @@ let video;
 let classifier;
 let label = "none";
 let confidence = 0; 
-let imageModelURL = "https://teachablemachine.withgoogle.com/models/zq5QVs3oX/";
+let imageModelURL = "https://teachablemachine.withgoogle.com/models/zq5QVs3oX/"; //I'm using a different model/link though to focus more on two hand gestures (only rock, paper, and just a normal state). 
 
 // how far the layers moved: spread = flying out, gather = coming to the center (0 to 1)
 let spread = 0;
@@ -94,7 +94,7 @@ function draw() {
 
   // move a little toward the target each frame, so it looks smooth
   // (it also hides small flickers from the model)
-  spread = lerp(spread, spreadTarget, 0.08);
+  spread = lerp(spread, spreadTarget, 0.08); //I tried it by eye and 0.08 felt smooth but not too slow
   gather = lerp(gather, gatherTarget, 0.08);
 
   // 1. Time-based background color transitions
@@ -102,6 +102,7 @@ function draw() {
   let bgAfternoon = color(245, 241, 232); // Afternoon: Warm cream sand (12pm - 6 PM)
   let bgNight = color(20, 25, 38);        // Night: Deep blue charcoal (6pm after)
 
+  //Calculate the current time
   let currentBg;
   if (h < 12) {
     currentBg = bgMorning;
@@ -116,6 +117,7 @@ function draw() {
   // background() covers it right after, so nobody sees it
   // This line took me a long time to find. A hidden video stops updating,
 // so the model could not see my hand. Drawing it tiny keeps it alive.
+//I've used LLM at then end of the day to help me find this line because I was stuck for a while.
   image(video, 0, 0, 10, 10);
 
   // background color by time of day
@@ -154,6 +156,8 @@ function draw() {
     let cEvening = color(150, 110, 150);   
     let cNight = color(45, 60, 95);        
 
+    // map() turns the layer number into a 0 to 1 value
+    // so lerpColor() can mix two colors: 0 = first color, 1 = second color, this makes the color change slowly hour by hour
     let baseColor;
     if (i <= 11) {
       let amt = map(i, 1, 11, 0, 1);
@@ -165,8 +169,9 @@ function draw() {
       let amt = map(i, 18, 23, 0, 1);
       baseColor = lerpColor(cEvening, cNight, amt);
     }
+    
 
-    // Floating motion using sin()
+    // Floating motion using sin(), this took me a while to figure it out! I wasn't sure which range of numbers to use for the sin() function, but I found that 0.02 worked well for a slow floating motion.
     let waveY = sin(frameCount * 0.02 + i) * 5; 
 
     //opacity level. at night it is more see-through so the layers do not feel too heavy
@@ -177,7 +182,7 @@ function draw() {
 
     // Where this layer is drawn.
     // no hand: spread and gather are 0, so nothing changes
-    // Paper: each layer flies out in its own direction (cos/sin of its number i).
+    // Paper: each layer flies out in its own direction (cos/sin of its number i).cos/sin of the layer number always gives the same direction so that's why i'm using cos/sin.
     let x = shapeX[i] + cos(i * 2.4) * 180 * spread;
     let y = shapeY[i] + sin(i * 2.4) * 180 * spread;
 
@@ -186,7 +191,9 @@ function draw() {
     y = lerp(y, height / 2, gather);
     let sizeScale = 1 - 0.3 * gather;
 
+    // pick the paint color (with see-through level)
     fill(red(baseColor), green(baseColor), blue(baseColor), alphaVal); 
+    // draw the paper at its position and size
     rect(x, y + waveY, shapeCurrentW[i] * sizeScale, shapeCurrentH[i] * sizeScale, 2); 
   }
 
@@ -197,7 +204,8 @@ function draw() {
     sparkleAlpha = 220; 
     lastSecond = s;
   }
-
+  // draw the little light while it is still visible
+  // it gets 5 more see-through every frame, so it fades out slowly
   if (sparkleAlpha > 0) {
     fill(255, 90, 110, sparkleAlpha);
     rect(sparkleX, sparkleY, 16, 16, 2);
