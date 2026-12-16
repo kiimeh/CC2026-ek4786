@@ -207,9 +207,28 @@
 
   <h3>Where I ran into issues</h3>
   <p>
-    My hand stopped being detected because the hidden camera video did not update (see
-    section 4). Removing old ideas was also hard, and the model is still sensitive to light
-    and distance.
+    <strong>1. My hand was not detected.</strong> The clock showed correctly, but when I made a
+    fist or opened my hand, nothing happened. It had worked before, so I did not know what I
+    broke. When I showed the camera video on the canvas, it worked again, but when I hid it,
+    it stopped. I learned that a hidden video does not keep updating, so the model only saw an
+    old picture. I fixed it by drawing the video in a tiny 10 x 10 spot every frame, and the
+    background covers it right away.
+  </p>
+  <p>
+    <strong>2. Covering the camera was not stable.</strong> I tried two ways. In one of them,
+    the model kept saying "Dark" all the time, so all the layers disappeared and the screen
+    was empty. Even when I covered the camera, some light still came in, so the result changed
+    with the room. So unfortunately, I decided to remove this idea.
+  </p>
+  <p>
+    <strong>3. Removing ideas was hard.</strong> Every time I dropped an idea (time moving
+    backward, scissors, the microphone, covering the camera), I had to delete a lot of code and
+    test again so nothing else broke.
+  </p>
+  <p>
+    <strong>4. It is still sensitive to light and distance.</strong> Even with only two
+    gestures, the model works best when my hand is clear and close enough. In a different room or
+    light, it can easily miss my hand.
   </p>
 
   <h3>What I might do next</h3>
